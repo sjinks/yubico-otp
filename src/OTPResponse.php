@@ -94,7 +94,7 @@ final class OTPResponse
 	{
 		if ($key) {
 			$signature = $this->calculateSignature($key);
-			return !strcmp((string) $this->h, $signature);
+			return hash_equals($signature, (string) $this->h);
 		}
 
 		return true;
