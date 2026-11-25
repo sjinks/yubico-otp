@@ -21,10 +21,10 @@ class BasicTest extends TestCase
 		$empty = '';
 
 		$this->yubi->setEndpoint($empty);
-		self::assertEquals($empty, $this->yubi->getEndpoint());
+		self::assertSame($empty, $this->yubi->getEndpoint());
 
 		$this->yubi->setEndpoint($orig);
-		self::assertEquals($orig, $this->yubi->getEndpoint());
+		self::assertSame($orig, $this->yubi->getEndpoint());
 	}
 
 	public function testTimestamps(): void
@@ -33,16 +33,13 @@ class BasicTest extends TestCase
 		$new  = !$orig;
 
 		$this->yubi->setUseTimestamp($new);
-		self::assertNotEquals($orig, $this->yubi->getUseTimestamp());
+		self::assertSame($new, $this->yubi->getUseTimestamp());
 	}
 
 	public function testSyncLevel(): void
 	{
-		$orig = $this->yubi->getSyncLevel();
-		$new  = 100;
-
-		$this->yubi->setSyncLevel($new);
-		self::assertNotEquals($orig, $this->yubi->getSyncLevel());
+		$this->yubi->setSyncLevel(100);
+		self::assertSame('100', $this->yubi->getSyncLevel());
 	}
 
 	public function testVerifyDvorak(): void

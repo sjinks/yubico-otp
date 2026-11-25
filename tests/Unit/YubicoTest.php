@@ -23,7 +23,7 @@ class YubicoTest extends TestCase
 
 		self::assertFalse($result);
 		self::assertInstanceOf(OTPResponse::class, $response);
-		self::assertEquals('REPLAYED_OTP', $response->getStatus());
+		self::assertSame('REPLAYED_OTP', $response->getStatus());
 	}
 
 	public function testVerifyNoSig(): void
@@ -37,7 +37,7 @@ class YubicoTest extends TestCase
 
 		self::assertFalse($result);
 		self::assertInstanceOf(OTPResponse::class, $response);
-		self::assertEquals('REPLAYED_OTP', $response->getStatus());
+		self::assertSame('REPLAYED_OTP', $response->getStatus());
 	}
 
 	public function testBadOTP(): void
@@ -48,7 +48,7 @@ class YubicoTest extends TestCase
 
 		self::assertFalse($result);
 		self::assertInstanceOf(OTPResponse::class, $response);
-		self::assertEquals('BAD_OTP', $response->getStatus());
+		self::assertSame('BAD_OTP', $response->getStatus());
 	}
 
 	/**
