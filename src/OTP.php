@@ -106,7 +106,7 @@ final class OTP
 		$params = [
 			'id'        => $this->id,
 			'otp'       => $ret['otp'],
-			'nonce'     => md5(openssl_random_pseudo_bytes(32)),
+			'nonce'     => bin2hex(random_bytes(16)),
 			'timestamp' => $this->usets ? '1' : '0',
 			'sl'        => $this->synclevel,
 			'timeout'   => (string) ($timeout ?? ''),
